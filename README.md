@@ -1,3 +1,4 @@
+
 # LabAlert
 
 LabAlert is a prototype for receiving HL7 v2 ORU^R01 lab results over MLLP,
@@ -66,3 +67,6 @@ OBX-7 range are abnormal even if the flag is `N` or absent. Other reference
 range formats and non-numeric values are not interpreted. These deliberately
 simple rules are not clinically validated and do not infer criticality from
 numeric thresholds.
+
+
+<img width="671" height="557" alt="image" src="https://github.com/user-attachments/assets/00371334-6440-4c39-b125-7d10909bd0a8" />
