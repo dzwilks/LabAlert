@@ -1,2 +1,4 @@
 server/bin/
 server/obj/
+tests/LabAlert.Api.Tests/bin/
+tests/LabAlert.Api.Tests/obj/
