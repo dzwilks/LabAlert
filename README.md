@@ -1,3 +1,6 @@
+<img width="677" height="557" alt="image" src="https://github.com/user-attachments/assets/497a66fc-8e0f-4e93-9d11-992cbd6d5665" />
+
+
 # LabAlert
 
 LabAlert is a prototype for receiving HL7 v2 ORU^R01 lab results over MLLP,
