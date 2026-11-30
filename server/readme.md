@@ -7,13 +7,29 @@ The LabAlert server (`LabAlert.Api`) is an ASP.NET Core (.NET 10) service that e
 ## Prerequisites
 
 - **.NET 10 SDK** (`net10.0`)
-- **SQL Server or Azure SQL Database** (an existing database instance and database)
+- **Docker Desktop** (runs the local SQL Server container and initializes the database schema)
 
-## Database Setup
+## Start the Database with Docker Compose
 
-The application does not create or migrate database tables automatically. Before running the server for the first time, execute [`schema.sql`](schema.sql) once against your target database using your SQL client (SSMS, Azure Data Studio, `sqlcmd`, etc.).
+The repository includes [`../docker-compose.yml`](../docker-compose.yml), which starts SQL Server 2022 on `127.0.0.1:1433`, creates the `LabAlert` database, and applies [`schema.sql`](schema.sql) automatically on first startup.
 
-This creates the `dbo.LabResults` table used by `ResultStore`.
+From the repository root:
+
+```sh
+docker compose up -d
+```
+
+(Or from the `server` directory: `docker compose -f ../docker-compose.yml up -d`.)
+
+Wait for the `db-init` container to finish initializing the schema (`docker compose ps` will show `sqlserver` as `healthy` and `db-init` as `Exited (0)`).
+
+Useful Docker Compose commands (run from the repository root):
+
+- View initialization logs: `docker compose logs db-init`
+- Stop the database container: `docker compose down`
+- Stop and delete the persisted database volume: `docker compose down -v`
+
+By default, `docker-compose.yml` uses the local development `sa` password `LabAlert_Dev!123` (override by setting `MSSQL_SA_PASSWORD` before running `docker compose up -d`).
 
 ## Configuration
 
@@ -34,14 +50,14 @@ Pass `--urls http://127.0.0.1:5000` so the HTTP API listens on port `5000`, matc
 ### PowerShell (Windows)
 
 ```powershell
-$env:ConnectionStrings__LabAlert = "Server=localhost;Database=LabAlert;Trusted_Connection=True;TrustServerCertificate=True;"
+$env:ConnectionStrings__LabAlert = "Server=127.0.0.1,1433;Database=LabAlert;User Id=sa;Password=LabAlert_Dev!123;TrustServerCertificate=True;"
 dotnet run --project LabAlert.Api.csproj --urls http://127.0.0.1:5000
 ```
 
 ### Bash / sh
 
 ```sh
-export ConnectionStrings__LabAlert='Server=localhost;Database=LabAlert;Trusted_Connection=True;TrustServerCertificate=True;'
+export ConnectionStrings__LabAlert='Server=127.0.0.1,1433;Database=LabAlert;User Id=sa;Password=LabAlert_Dev!123;TrustServerCertificate=True;'
 dotnet run --project LabAlert.Api.csproj --urls http://127.0.0.1:5000
 ```
 
